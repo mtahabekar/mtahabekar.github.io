@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human-Robot Sheet Transport and Predictive CBF Control | Taha Bekar</title>
+    <meta name="description" content="Human-robot sheet transport using RGB-D state estimation, a visually corrected Newton Style3D digital twin, and deformation-aware predictive control barrier functions, with hardware and simulation evaluation.">
+    <link rel="stylesheet" href="../css/bulma.min.css">
+    <link rel="stylesheet" href="../css/portfolio.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<nav class="site-nav" aria-label="Project navigation">
+    <a class="site-brand" href="../index.html#top">Taha Bekar</a>
+    <div class="site-nav-links">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#resume">Resume</a>
+        <a href="../index.html#contact">Contact</a>
+    </div>
+</nav>
+
+<main id="content">
+    <section class="hero portfolio-hero project-hero">
+        <div class="hero-body">
+            <div class="container narrow">
+                <p class="eyebrow">Research Project</p>
+                <h1 class="title is-1">Human&ndash;Robot Sheet Transport</h1>
+                <p class="subtitle is-5">Deformation-aware predictive control with a visually corrected digital twin.</p>
+                <p>Taha Bekar and John T. Wen | 2026 | Rensselaer Polytechnic Institute</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container narrow">
+            <figure class="project-system-figure">
+                <div class="media-frame paper-project-image">
+                    <img src="../assets/images/human-robot-sheet-transport.png" alt="System architecture: a person and two robot arms hold a sheet; RGB-D cameras feed an EnKF observer, a corrected cloth twin, a reduced predictor, and a CBF safety filter commanding the arms" width="1760" height="810">
+                </div>
+                <figcaption>System overview from the paper: visual observations update the sheet estimate and digital twin, and a reduced model predicts how robot commands affect the sheet.</figcaption>
+            </figure>
+
+            <!-- Add the project video here when it is ready. -->
+            <p class="project-video-note">A demonstration video will be added here.</p>
+
+            <div class="project-detail">
+                <h2 class="title is-3">Overview</h2>
+                <p>
+                    A person and two Kinova JACO2 robot arms carry opposite edges of a fabric sheet past an obstacle.
+                    The deployed ROS 2 system integrates multi-camera RGB-D perception, cloth simulation, and closed-loop
+                    velocity control. Keeping the
+                    grippers clear is insufficient: the sheet can sag into the obstacle, and lifting or spreading it
+                    can overload a grasp or stretch the fabric locally. This project combines visual cloth estimation,
+                    a corrected digital twin, and a predictive Control Barrier Function (CBF) safety filter to reason
+                    about the full sheet shape before changing the robot commands.
+                </p>
+
+                <p class="paper-citation">
+                    Research paper: <cite>Human&ndash;Robot Sheet Transport with Deformation-Aware Control Barrier
+                    Functions and a Visually Corrected Digital Twin</cite> (Taha Bekar and John T. Wen, 2026).
+                </p>
+
+                <h2 class="title is-3">Sensing and Digital Twin</h2>
+                <ul>
+                    <li>An overhead RGB-D camera and two wrist cameras provide segmented sheet depth points and outline observations. Glove tags track the human grasps, while robot kinematics provide the robot grasp positions.</li>
+                    <li>A 16-member ensemble Kalman filter uses a local ensemble transform update on an 8 &times; 8 mesh to estimate cloth position, velocity, and uncertainty, including through partial occlusion.</li>
+                    <li>A separate Newton Style3D twin uses 28 &times; 28 cells (841 particles) to represent the sheet geometry and directional stretch, shear, and bending.</li>
+                    <li>A short warm-up fits effective stretch and bending coefficients. On hardware, a grasp-offset fit precedes material identification.</li>
+                    <li>Uncertainty-weighted virtual correction forces nudge the twin toward the visual estimate, with timestamp alignment to account for observation latency.</li>
+                </ul>
+
+                <h2 class="title is-3">Predictive Safety Filter</h2>
+                <p>
+                    A reduced implicit cloth model predicts motion over a 0.33 s horizon and supplies analytic command
+                    sensitivities. Its predicted displacement is anchored to the current high-resolution twin, allowing
+                    the controller to evaluate candidate grasp velocities without repeatedly advancing the full simulator.
+                    A multi-step CBF quadratic program adjusts a nominal formation-following command within speed and
+                    acceleration limits.
+                </p>
+                <p>
+                    The filter includes constraints on obstacle clearance, modeled grasp force, and local warp, weft,
+                    and shear deformation. When these requirements conflict, it prioritizes force and deformation
+                    limits over clearance, then chooses a command close to the nominal motion. Hardware transport
+                    evaluates clearance filtering with an additional grasp-distance limit; force and local-deformation
+                    filtering are evaluated in simulation and simulated reruns of recorded hardware motions.
+                </p>
+
+                <h2 class="title is-3">Experiments and Results</h2>
+                <p>
+                    Hardware experiments used two six-axis arms on parked mobile bases and a person carrying a
+                    0.84 m &times; 0.84 m, 152 g woven sheet over boxes of two heights. The observer, twin, and
+                    15 Hz safety filter ran together on an RTX 5070 laptop.
+                </p>
+                <div class="project-results-table">
+                    <table class="table is-fullwidth spec-table">
+                        <caption class="has-text-left">Key results reported in the paper</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Evaluation</th>
+                                <th scope="col">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Hardware obstacle avoidance</th>
+                                <td>Collision frames decreased from 12.8% with the filter off to 2.5% with it on, comparing nine carries per condition at equal hand heights. Collisions were measured from observed depth points.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Visual twin correction</th>
+                                <td>Nudging lowered depth error in 46 of 48 hardware carries; median error decreased from 33.2 mm to 31.0 mm.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Simulation parameter identification</th>
+                                <td>Held-out particle error decreased for all 24 deliberately distorted initial twins, with the median falling from 4.9 mm to 1.7 mm.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Simulation with conflicting constraints</th>
+                                <td>Across 25 conflict motions repeated twice, prioritizing load avoided collisions in both runs and left 7&ndash;8 motions overloaded. Prioritizing clearance overloaded all 25 motions.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Runtime</th>
+                                <td>Median observer update: 38 ms; twin step: 4.8 ms; filter solve: 4.4 ms in the reported hardware configuration.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2 class="title is-3">Limitations and Next Steps</h2>
+                <p>
+                    Collisions remain when the twin overestimates clearance or arm workspace limits prevent corrective
+                    motion. The hardware comparison used one operator who knew the condition, and its collision measure
+                    was defined after recording. Grasp forces and local deformation are modeled quantities; calibrated
+                    force sensing and force control remain future work. Other next steps include testing additional
+                    fabrics and coordinating arm and mobile-base motion. Model approximation, linearization, and sampled
+                    constraints do not provide a formal safety guarantee for the physical sheet.
+                </p>
+
+                <p class="section-action">
+                    <a class="project-link" href="deformable-object-manipulation.html">Related project: Real-Time Cloth Simulation and Obstacle-Aware Control</a>
+                </p>
+            </div>
+
+            <p class="section-action">
+                <a class="button is-light" href="../index.html#projects">Back to Projects</a>
+                <a class="button is-light" href="../index.html#top">Back to Home</a>
+            </p>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -4,32 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Autonomous Unmanned Ground Vehicle | Taha Bekar</title>
-    <meta name="description" content="Autonomous indoor UGV project by Taha Bekar using ROS, RViz, 2D LiDAR, 3D mapping, ICP, AMCL, motion planning, and wireless control.">
+    <meta name="description" content="Autonomous indoor UGV project by Taha Bekar using servo-driven 3D LiDAR scanning, OctoMap, ICP, AMCL, ROS, RViz, motion planning, and wireless control.">
     <link rel="stylesheet" href="../css/bulma.min.css">
     <link rel="stylesheet" href="../css/portfolio.css">
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 <nav class="site-nav" aria-label="Project navigation">
     <a class="site-brand" href="../index.html#top">Taha Bekar</a>
     <div class="site-nav-links">
-        <a href="../index.html#about">About</a>
+        <a href="../index.html#projects">Work</a>
         <a href="../index.html#research">Research</a>
         <a href="../index.html#experience">Experience</a>
-        <a href="../index.html#projects">Projects</a>
-        <a href="../index.html#education">Education</a>
-        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#about">About</a>
         <a href="../index.html#resume">Resume</a>
         <a href="../index.html#contact">Contact</a>
     </div>
 </nav>
 
-<main>
+<main id="content">
     <section class="hero portfolio-hero project-hero">
         <div class="hero-body">
             <div class="container narrow">
                 <p class="eyebrow">Project</p>
                 <h1 class="title is-1">Autonomous Unmanned Ground Vehicle</h1>
-                <p class="subtitle is-5">ROS, RViz, 2D LiDAR, 3D Mapping, ICP, AMCL, Motion Planning, Wireless Control, UGV</p>
+                <p class="subtitle is-5">ROS, RViz, 2D LiDAR, 3D Mapping, OctoMap, ICP, AMCL, Motion Planning, Wireless Control, UGV</p>
             </div>
         </div>
     </section>
@@ -65,9 +64,9 @@
 
                 <h2 class="title is-3">Perception, Mapping, and Localization</h2>
                 <p>
-                    The robot uses 2D LiDAR scans as the primary sensing input for indoor mapping. The project converts
-                    these scans into a 3D map, uses ICP registration in the mapping workflow, and uses AMCL localization
-                    so the robot can estimate its pose on the generated map.
+                    A servo rotates a 2D LiDAR to enable volumetric scanning. The ROS mapping workflow combines
+                    OctoMap with ICP registration, while AMCL provides localization so the robot can estimate its
+                    pose on the generated map.
                 </p>
 
                 <h2 class="title is-3">Motion Planning and Control</h2>
@@ -135,6 +134,7 @@
                 </table>
 
                 <h2 class="title is-3">Results</h2>
+                <p>Achieved 95% mapping accuracy and 75% localization accuracy.</p>
                 <ul>
                     <li>The robot can generate a 3D map from 2D LiDAR scans.</li>
                     <li>The robot can localize itself on the generated map.</li>

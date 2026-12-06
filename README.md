@@ -1,8 +1,10 @@
 # Taha Bekar Personal Website
 
-Static GitHub Pages portfolio for Taha Bekar, focused on robotics software engineering, perception, SLAM, LiDAR/IMU sensor fusion, ROS/ROS 2, simulation, and autonomous systems.
+Static GitHub Pages portfolio for Taha Bekar, a Research Engineer in the John Wen Research Group at RPI, focused on robotics software engineering, human-robot collaboration, simulation, digital twins, predictive control, perception, and autonomous systems.
 
 The site is plain HTML/CSS and does not use a build step, backend, database, npm dependency, or framework.
+
+The shared UI uses local system fonts, a light neutral palette with a teal accent, responsive project cards, and consistent navigation across project pages. It includes keyboard focus indicators, skip links, and reduced-motion support. The newest research project is featured first on the homepage.
 
 ## Local Preview
 
@@ -27,6 +29,7 @@ Deploy directly with GitHub Pages from the main branch. The homepage is `index.h
 
 ## Current Media Wiring
 
+- The human-robot sheet transport project uses `assets/images/human-robot-sheet-transport.png`, extracted from the paper's system overview, on its homepage card and `projects/human-robot-sheet-transport.html`. When the video is ready, replace the homepage figure with the video embed and add the embed at the video comment on the detail page, removing the demonstration-video note.
 - `assets/Taha_Bekar_CV.pdf` is linked from the hero and resume sections.
 - `assets/images/profile.jpg` is used in the hero section.
 - `https://youtu.be/EaQOPBVk_W0` is embedded for the deformable manipulation project on the homepage and detail page.
