@@ -29,7 +29,7 @@ Deploy directly with GitHub Pages from the main branch. The homepage is `index.h
 
 ## Current Media Wiring
 
-- The human-robot sheet transport project uses `assets/images/human-robot-sheet-transport.png`, extracted from the paper's system overview, on its homepage card and `projects/human-robot-sheet-transport.html`. When the video is ready, replace the homepage figure with the video embed and add the embed at the video comment on the detail page, removing the demonstration-video note.
+- `https://youtu.be/6WLmxM1jxWo` is embedded for the human-robot sheet transport project on the homepage and `projects/human-robot-sheet-transport.html`. The detail page also retains `assets/images/human-robot-sheet-transport.png`, extracted from the paper's system overview.
 - `assets/Taha_Bekar_CV.pdf` is linked from the hero and resume sections.
 - `assets/images/profile.jpg` is used in the hero section.
 - `https://youtu.be/EaQOPBVk_W0` is embedded for the deformable manipulation project on the homepage and detail page.
